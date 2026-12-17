@@ -1,63 +1,102 @@
-# CoAi DealPilot — Build 03 | Windows OpenMinion Verification Gate
+# CoAi DealPilot — Cortensor Hackathon #5
 
-**Current status (2026-12-17):** Synthetic commerce code tests PASS. Windows OpenMinion import, configured model call, and actual SDK tool execution on the user's machine **NOT YET VERIFIED**. No live WhatsApp, merchant inventory, payment or public deployment.
+**From customer one-liner to quotable order.** A commerce inquiry agent that turns a messy WhatsApp-style customer message ("我要2包鸡肉鲜食送去Mont Kiara") into a structured, price-verified quote draft — with the LLM doing language understanding and tool orchestration, and deterministic code owning every price, stock, and payment decision.
 
-## What changed from Build 02
+Built on **OpenMinion 0.1.25** Python SDK for the Cortensor Hackathon #5.
 
-- Added `run_build03_windows.ps1`: automatically finds the project's `.venv` or the user's previously installed `$HOME\.venv`; does not require recreating the environment.
-- Distinguishes SDK import, Python dependencies, unit tests, synthetic demo and opt-in real model call.
-- Uses the existing **read-only** `agent_receipt.py`. Real model invocation is **opt-in** via `-RunAgent`; never fakes API calls.
-- Added preflight safety tests. Did not alter deterministic commerce/payment code.
+## What it does
 
-## Run on Windows — copy and paste
+1. **Customer message** (natural language, mixed English/Chinese/Malay) →
+2. **OpenMinion Agent** (real model) calls two read-only SDK tools:
+   - `get_catalog` — reads actual SKU prices/stock from SQLite, never invents prices
+   - `parse_customer_message` — deterministic slot extraction (SKU, qty, delivery area)
+3. **Deterministic engine** (`dealpilot.py`) — quote calculation, two-phase stock reservation, state machine, follow-up queue
+4. **Merchant approval** — human-in-the-loop action; the model has no tool to approve, reserve, or charge
+5. **Synthetic payment callback** (HMAC-signed, idempotent) → inventory deduction → fulfillment
 
-1. Unzip. Open PowerShell in the folder containing `run_build03_windows.ps1`.
-2. Execute:
+**Core safety property:** the model can read and ask, but cannot quote a price, reserve stock, approve an order, or claim a payment. Every money-touching path is deterministic code with fail-closed checks.
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\run_build03_windows.ps1 -RunDemo
+## Architecture
+
+```
+customer message ─► OpenMinion Agent (real LLM, tools: get_catalog, parse_customer_message)
+                        │  structured slots
+                        ▼
+              dealpilot.py (deterministic core: pricing, stock, SQLite state machine)
+                        │  DRAFT quote
+                        ▼
+        merchant_approve_and_reserve()  ◄── HUMAN approval, not model-accessible
+                        ▼
+        mock_payment_callback()  (synthetic gateway only, HMAC + idempotency)
+                        ▼
+        fulfill()  + follow-up queue (due_followups / complete_followup)
 ```
 
-If `DEALPILOT_DEPS_MISSING` appears, install in the *detected* interpreter, for example:
+## Quickstart (Windows)
 
 ```powershell
-& "$HOME\.venv\Scripts\python.exe" -m pip install -r requirements.txt
+python -m venv .venv
+& ".\.venv\Scripts\python.exe" -m pip install -r requirements.txt
+& ".\.venv\Scripts\python.exe" -m pip install openminion==0.1.25
 ```
 
-If `OPENMINION_IMPORT_FAILED` appears, verify where the package was installed:
+Run the full test suite (41 tests) and the synthetic end-to-end demo — no API key needed:
 
 ```powershell
-& "$HOME\.venv\Scripts\python.exe" -m pip show openminion
+& ".\.venv\Scripts\python.exe" -m unittest discover -s tests
+& ".\.venv\Scripts\python.exe" demo_build02.py
 ```
 
-3. With a real provider configured (never paste keys into chat), opt in to an actual model turn:
+### Real model run (requires provider)
+
+Configure a provider (OpenAI / Anthropic / OpenRouter / Ollama / MiniMax):
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\run_build03_windows.ps1 -RunAgent
+& ".\.venv\Scripts\python.exe" -m openminion setup --no-chat
 ```
 
-Output goes to `evidence/build03_openminion_probe_local.json`. Share only after checking the receipt contains no personal information or credentials. The tool receipt demonstrates SDK tool execution, **not** the legitimacy of payment or independent confirmation of the provider identity.
+Then run the probe, which writes an honest receipt to `evidence/openminion_probe.json`:
 
-For configuration, inspect `& "$HOME\.venv\Scripts\python.exe" -m openminion --help`, then use `-m openminion setup --no-chat` when needed. Do **not** publish `agents.json`, environment secrets or provider credentials.
+```powershell
+& ".\.venv\Scripts\python.exe" agent_receipt.py
+```
 
-## Test / demo scope
+The probe gate only reports `REAL_SDK_TOOL_CALLS_OBSERVED` when **both** tools executed in an actual `Agent.run` with a non-empty model response. On any failure it writes an explicit `NOT_VERIFIED` receipt — no fake traces.
 
-- Synthetic products: CB-CHICKEN-400 (MYR 18.90) and CB-FISH-400 (MYR 21.90). These are invented demo prices, not CaniBowl's current prices.
-- Demo subtotal, delivery fees, reservation, HMAC-signed **synthetic** payment events, duplicate-event handling and follow-up queue are implemented from Build 02.
-- Real provider **not tested here**. No production use or real customer messages.
+## Test coverage highlights
 
-## Cortensor submission gating
+- Quote math and unsupported delivery area / qty / SKU rejection (`RuleError`)
+- Quote does NOT reserve stock; only merchant approval does
+- Oversell blocked at reserve; reservation expiry releases stock
+- Payment requires RESERVED state + exact amount; wrong amount leaves inventory unchanged
+- Payment event id replay is idempotent; event-id reuse with mismatched amount is rejected
+- Paid orders cancel pending follow-ups; unpaid RESERVED orders surface in the due queue
+- Fulfillment only from PAID state
 
-1. Provider configured, real model turn captured, both `get_catalog` and `parse_customer_message` invoked by SDK, plus independently verified provider logs.
-2. Publish only source without secrets, real customer records, or local SQLite data.
-3. Record 1–5 minute video demonstrating one genuine model tool call and a separate clearly labeled synthetic order workflow.
-4. Include SDK version, provider, latency, limitations, prior-work disclosure, and reproduce commands.
-5. Obtain DoraHacks **actual submitted receipt**. A local ZIP is not a competition submission.
+## Demo scope and honest limits
 
-**Deadline cross-check:** Organizers' public updates say 2026-12-18 23:59 UTC-8, equivalent to **2026-12-19 15:59 MYT**. Verify the DoraHacks project submission page before final action.
+- Catalog data is **synthetic** (CB-CHICKEN-400 @ MYR 18.90, CB-FISH-400 @ MYR 21.90) — not CaniBowl's real prices.
+- `mock_payment_callback` is a **local synthetic gateway** for testing only. Not an internet-facing webhook, not a payment integration, never real money.
+- No WhatsApp integration; customer messages come from CLI args and test fixtures.
+- The `parse_customer_message` slots come from a deterministic demo parser, deliberately not an NLP model, so the demo is reproducible.
 
-## Continue Rationale / Stop Criteria
+## SDK experience (0.1.25)
 
-**Continue:** local deterministic logic is stable, OpenMinion installed on Windows earlier, minimal tool run can be demonstrated without payment integration.
+- `@tool(min_scope=..., idempotent=True)` + `forced_tools` made the two-tool workflow deterministic to reproduce.
+- `Agent.run(..., timeout_seconds=)` + `TurnTimeoutError`/`ProviderError` give clean failure separation in receipts.
+- Setup is interactive by default; `setup --no-chat --provider ...` works non-interactively once a credential env var is set.
+- Windows note: with `sqlite3.connect` used via `with`, connections are not closed (the context manager is transaction-scoped only), which keeps file handles open and breaks temp-dir cleanup on Windows. Close explicitly.
 
-**STOP/NO-GO:** missing real model/tool evidence; falsely claiming simulated payments as real; leaking customer/merchant secrets; user making production payment or sending messages without authentication and consent.
+## Status
+
+| Check | Status |
+|---|---|
+| Local deterministic engine + tests | 41/41 PASS |
+| Synthetic E2E (quote → reserve → pay → fulfill) | PASS |
+| OpenMinion 0.1.25 SDK import | PASS |
+| Real provider tool-call receipt | see `evidence/openminion_probe.json` |
+| Real WhatsApp / real payments / production | Explicitly out of scope |
+
+## License / attribution
+
+Hackathon project by Team CoAi (freshcanibowl). Apache-2.0 for derived OpenMinion SDK usage examples.

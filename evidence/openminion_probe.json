@@ -1,14 +1,25 @@
 {
-  "run_id": "cf4fb321-b525-4e61-bafe-6271a09eba26",
-  "started_at": "2026-12-17T14:39:31.479225+00:00",
+  "run_id": "d8450f97-4a7c-4702-9eb6-3586fbfe5b27",
+  "started_at": "2026-12-17T14:45:27.451206+00:00",
   "sdk": "openminion",
-  "provider": "NOT_VERIFIED",
-  "tool_calls": [],
-  "gate": "NOT_VERIFIED",
-  "real_model_verified": false,
+  "provider": "CONFIGURED_PROVIDER_RUN; IDENTITY_TO_VALIDATE_IN_PROVIDER_LOGS",
+  "tool_calls": [
+    {
+      "tool": "parse_customer_message",
+      "missing": []
+    },
+    {
+      "tool": "get_catalog",
+      "count": 2
+    }
+  ],
+  "gate": "REAL_SDK_TOOL_CALLS_OBSERVED",
+  "real_model_verified": true,
   "synthetic_catalog": true,
   "sdk_version": "0.1.25",
-  "error_type": "ProviderError",
-  "error": "RATE_LIMITED: The configured model provider could not continue this turn because it reported a quota, billing, or rate-limit block (openai rate limited: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.). Please retry shortly or check the provider quota/billing state and try again. Provider request ID: req_bc717c5edf3a43ab880b559561728f26.",
-  "elapsed_ms": 24946
+  "session_id": "dealpilot-probe-d8450f97-4a7",
+  "response_text": "openminion: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist.",
+  "model_usage": "NOT_EXPOSED",
+  "model_metadata": "{'agent': 'openminion', 'provider': 'openrouter', 'model': 'brain-orchestrator', 'inference_steps': '6', 'tool_loop_max_steps': '16', 'tool_loop_termination_reason': 'model_final', 'elapsed_ms': '20371', 'turn_duration_ms': '20371', 'brain_status': 'error', 'brain_working_status': 'active', 'llm_call_counts_by_purpose': '{\"act\": 3, \"decide\": 0, \"entry\": 1, \"follow_up\": 0, \"freshness_classify\": 1, \"judge\": 1, \"plan\": 0, \"reflect\": 1, \"self_compaction\": 0, \"skill_selection\": 0, \"summarize\": 0, \"to",
+  "elapsed_ms": 31262
 }

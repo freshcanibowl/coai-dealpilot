@@ -1,0 +1,13 @@
+{
+  "run_id": "4c222352-a23b-4d31-aa30-ee951e9c1c2b",
+  "started_at": "2026-12-11T05:07:31.214024+00:00",
+  "sdk": "openminion",
+  "provider": "NOT_VERIFIED",
+  "tool_calls": [],
+  "gate": "NOT_VERIFIED",
+  "real_model_verified": false,
+  "synthetic_catalog": true,
+  "error_type": "ModuleNotFoundError",
+  "error": "No module named 'openminion'",
+  "elapsed_ms": 0
+}

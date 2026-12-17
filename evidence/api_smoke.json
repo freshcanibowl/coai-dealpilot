@@ -1,0 +1,14 @@
+{
+  "root_status": 200,
+  "catalog_status": 200,
+  "inquiry_status": 200,
+  "inquiry_response": {
+    "intent": "INQUIRY",
+    "sku": "CB-CHICKEN-400",
+    "qty": 2,
+    "delivery_area": "Mont Kiara",
+    "missing": [],
+    "parser": "DETERMINISTIC_DEMO_NOT_MODEL"
+  },
+  "mode": "LOCAL_SYNTHETIC_ONLY"
+}

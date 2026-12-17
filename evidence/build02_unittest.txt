@@ -1,0 +1,57 @@
+test_due_queue_and_mark_complete (test_build02.FollowupTests.test_due_queue_and_mark_complete) ... ok
+test_expired_order_has_no_due (test_build02.FollowupTests.test_expired_order_has_no_due) ... ok
+test_followup_not_duplicated (test_build02.FollowupTests.test_followup_not_duplicated) ... ok
+test_nonexistent_task_rejected (test_build02.FollowupTests.test_nonexistent_task_rejected) ... ok
+test_paid_order_drops_followup (test_build02.FollowupTests.test_paid_order_drops_followup) ... ok
+test_bad_signature (test_build02.SignedGatewayTests.test_bad_signature) ... ok
+test_event_id_replay_no_double_stock (test_build02.SignedGatewayTests.test_event_id_replay_no_double_stock) ... ok
+test_expired_signature (test_build02.SignedGatewayTests.test_expired_signature) ... ok
+test_missing_fields (test_build02.SignedGatewayTests.test_missing_fields) ... ok
+test_order_requires_token (test_build02.SignedGatewayTests.test_order_requires_token) ... <frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f31f2d0cb80>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f31f2d0cc70>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f31f2d0cd60>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f31f2d0ce50>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f31f2d0cf40>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f31f2d0d030>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/pyvenv/lib/python3.13/site-packages/pydantic/v1/errors.py:582: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f31f2d0d120>
+  class IPv4NetworkError(PydanticValueError):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_short_secret (test_build02.SignedGatewayTests.test_short_secret) ... ok
+test_stale_fails_even_signed (test_build02.SignedGatewayTests.test_stale_fails_even_signed) ... ok
+test_tampered_amount (test_build02.SignedGatewayTests.test_tampered_amount) ... ok
+test_valid (test_build02.SignedGatewayTests.test_valid) ... ok
+test_wrong_currency (test_build02.SignedGatewayTests.test_wrong_currency) ... ok
+test_wrong_event_type (test_build02.SignedGatewayTests.test_wrong_event_type) ... ok
+test_approve_reserve (test_dealpilot.Tests.test_approve_reserve) ... ok
+test_bad_area (test_dealpilot.Tests.test_bad_area) ... ok
+test_bad_qty (test_dealpilot.Tests.test_bad_qty) ... ok
+test_bad_sku (test_dealpilot.Tests.test_bad_sku) ... ok
+test_event_id_reuse_mismatch (test_dealpilot.Tests.test_event_id_reuse_mismatch) ... ok
+test_expire (test_dealpilot.Tests.test_expire) ... ok
+test_followup_cancel_on_payment (test_dealpilot.Tests.test_followup_cancel_on_payment) ... ok
+test_fulfill (test_dealpilot.Tests.test_fulfill) ... ok
+test_no_double_approve (test_dealpilot.Tests.test_no_double_approve) ... ok
+test_no_fulfill_unpaid (test_dealpilot.Tests.test_no_fulfill_unpaid) ... ok
+test_no_payment_without_approval (test_dealpilot.Tests.test_no_payment_without_approval) ... ok
+test_oversell_reserve_blocked (test_dealpilot.Tests.test_oversell_reserve_blocked) ... ok
+test_parser (test_dealpilot.Tests.test_parser) ... ok
+test_parser_missing (test_dealpilot.Tests.test_parser_missing) ... ok
+test_payment_approved (test_dealpilot.Tests.test_payment_approved) ... ok
+test_price (test_dealpilot.Tests.test_price) ... ok
+test_quote_not_reserve (test_dealpilot.Tests.test_quote_not_reserve) ... ok
+test_replay_idempotent (test_dealpilot.Tests.test_replay_idempotent) ... ok
+test_stock_seed (test_dealpilot.Tests.test_stock_seed) ... ok
+test_unknown_keyword (test_dealpilot.Tests.test_unknown_keyword) ... ok
+test_wrong_amount_no_inventory_change (test_dealpilot.Tests.test_wrong_amount_no_inventory_change) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 1.044s
+
+OK

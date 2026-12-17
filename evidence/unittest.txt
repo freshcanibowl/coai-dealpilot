@@ -1,0 +1,26 @@
+test_approve_reserve (test_dealpilot.Tests.test_approve_reserve) ... ok
+test_bad_area (test_dealpilot.Tests.test_bad_area) ... ok
+test_bad_qty (test_dealpilot.Tests.test_bad_qty) ... ok
+test_bad_sku (test_dealpilot.Tests.test_bad_sku) ... ok
+test_event_id_reuse_mismatch (test_dealpilot.Tests.test_event_id_reuse_mismatch) ... ok
+test_expire (test_dealpilot.Tests.test_expire) ... ok
+test_followup_cancel_on_payment (test_dealpilot.Tests.test_followup_cancel_on_payment) ... ok
+test_fulfill (test_dealpilot.Tests.test_fulfill) ... ok
+test_no_double_approve (test_dealpilot.Tests.test_no_double_approve) ... ok
+test_no_fulfill_unpaid (test_dealpilot.Tests.test_no_fulfill_unpaid) ... ok
+test_no_payment_without_approval (test_dealpilot.Tests.test_no_payment_without_approval) ... ok
+test_oversell_reserve_blocked (test_dealpilot.Tests.test_oversell_reserve_blocked) ... ok
+test_parser (test_dealpilot.Tests.test_parser) ... ok
+test_parser_missing (test_dealpilot.Tests.test_parser_missing) ... ok
+test_payment_approved (test_dealpilot.Tests.test_payment_approved) ... ok
+test_price (test_dealpilot.Tests.test_price) ... ok
+test_quote_not_reserve (test_dealpilot.Tests.test_quote_not_reserve) ... ok
+test_replay_idempotent (test_dealpilot.Tests.test_replay_idempotent) ... ok
+test_stock_seed (test_dealpilot.Tests.test_stock_seed) ... ok
+test_unknown_keyword (test_dealpilot.Tests.test_unknown_keyword) ... ok
+test_wrong_amount_no_inventory_change (test_dealpilot.Tests.test_wrong_amount_no_inventory_change) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.359s
+
+OK

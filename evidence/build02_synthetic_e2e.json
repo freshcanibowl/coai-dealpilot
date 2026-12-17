@@ -1,0 +1,44 @@
+{
+  "gate": "PASS_LOCAL_SYNTHETIC_API_E2E",
+  "ai_model": "NOT_EXECUTED",
+  "real_payment": "NOT_EXECUTED",
+  "real_whatsapp": "NOT_CONNECTED",
+  "inquiry": {
+    "intent": "INQUIRY",
+    "sku": "CB-CHICKEN-400",
+    "qty": 2,
+    "delivery_area": "Mont Kiara",
+    "missing": [],
+    "parser": "DETERMINISTIC_DEMO_NOT_MODEL"
+  },
+  "quote": {
+    "order_id": "DP-1957F5E989B1",
+    "status": "DRAFT",
+    "total_myr": "49.80",
+    "stock_reserved": false,
+    "currency": "MYR",
+    "delivery_fee_myr": "12.00"
+  },
+  "merchant_reservation": {
+    "order_id": "DP-1957F5E989B1",
+    "status": "RESERVED",
+    "expires_at": "2026-12-17T06:08:43+00:00",
+    "payment_link": "NOT_CONFIGURED_DEMO_ONLY"
+  },
+  "followups_due_before_payment": 1,
+  "payment": {
+    "order_id": "DP-1957F5E989B1",
+    "status": "PAID",
+    "replay": false,
+    "gateway": "SIMULATED_ONLY"
+  },
+  "payment_replay": {
+    "order_id": "DP-1957F5E989B1",
+    "status": "PAID",
+    "replay": true
+  },
+  "fulfillment": {
+    "order_id": "DP-1957F5E989B1",
+    "status": "FULFILLED"
+  }
+}

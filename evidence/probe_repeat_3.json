@@ -1,0 +1,25 @@
+{
+  "run_id": "c387937d-61ad-4b96-baea-a4106597cbf8",
+  "started_at": "2026-12-17T14:47:12.622016+00:00",
+  "sdk": "openminion",
+  "provider": "CONFIGURED_PROVIDER_RUN; IDENTITY_TO_VALIDATE_IN_PROVIDER_LOGS",
+  "tool_calls": [
+    {
+      "tool": "parse_customer_message",
+      "missing": []
+    },
+    {
+      "tool": "get_catalog",
+      "count": 2
+    }
+  ],
+  "gate": "REAL_SDK_TOOL_CALLS_OBSERVED",
+  "real_model_verified": true,
+  "synthetic_catalog": true,
+  "sdk_version": "0.1.25",
+  "session_id": "dealpilot-probe-c387937d-61a",
+  "response_text": "openminion: I couldn't provide a grounded current shopping answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date.",
+  "model_usage": "NOT_EXPOSED",
+  "model_metadata": "{'agent': 'openminion', 'provider': 'openrouter', 'model': 'brain-orchestrator', 'inference_steps': '7', 'tool_loop_max_steps': '16', 'tool_loop_termination_reason': 'model_final', 'elapsed_ms': '19664', 'turn_duration_ms': '19664', 'brain_status': 'done', 'brain_working_status': 'done', 'llm_call_counts_by_purpose': '{\"act\": 3, \"decide\": 0, \"entry\": 2, \"follow_up\": 0, \"freshness_classify\": 1, \"judge\": 1, \"plan\": 0, \"reflect\": 1, \"self_compaction\": 0, \"skill_selection\": 0, \"summarize\": 0, \"tool_",
+  "elapsed_ms": 30424
+}

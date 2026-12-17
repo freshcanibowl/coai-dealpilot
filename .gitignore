@@ -6,3 +6,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 *.log
+
+# OpenMinion local runtime config - contains provider settings, never publish
+.openminion/
+

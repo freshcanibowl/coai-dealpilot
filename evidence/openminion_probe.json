@@ -1,6 +1,6 @@
 {
-  "run_id": "9e35fd39-1727-4067-9d13-b930d7eac3ba",
-  "started_at": "2026-12-17T06:03:11.723597+00:00",
+  "run_id": "7e299732-84f3-4388-908b-242ee29be13b",
+  "started_at": "2026-12-17T07:39:40.042482+00:00",
   "sdk": "openminion",
   "provider": "NOT_VERIFIED",
   "tool_calls": [],
@@ -8,7 +8,7 @@
   "real_model_verified": false,
   "synthetic_catalog": true,
   "sdk_version": "0.1.25",
-  "error_type": "ConfigManagerError",
-  "error": "config file not found: C:\\Users\\Asus\\.ilmucode\\workspace\\default\\CoAi_DealPilot\\.openminion\\agents.json",
-  "elapsed_ms": 20641
+  "error_type": "ProviderError",
+  "error": "AUTH_ERROR: The configured model provider rejected authentication for this turn (openrouter auth failed: Invalid API key: this is not an OpenRouter API key. OpenRouter keys start with \"sk-or-\". If you use an OpenAI or Anthropic SDK, check that it is not pick...). Check the provider credentials or model access and try again.",
+  "elapsed_ms": 28113
 }

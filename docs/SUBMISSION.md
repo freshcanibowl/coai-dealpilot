@@ -64,10 +64,10 @@ Portal: not used (no access). Gemma4: not used.
 
 - [ ] Configure provider (user API key) → run `agent_receipt.py` → commit real receipt
 - [ ] Update `docs/SDK_FEEDBACK.md` with real latency/reliability numbers
-- [ ] Record demo video, upload (YouTube unlisted / Bilibili), add link here: ________
+- [x] Demo video recorded and uploaded: https://youtu.be/-JPQqAurP0U (YouTube, public, channel @CorwinLim)
 - [ ] Watch for the Hackathon #5 submission repository URL (official says "will be added before kickoff" — check Cortensor Discord #hackathon announcements)
 - [ ] Submit PR linking repo + video + this document
-- [ ] Click "Submit Build" on https://dorahacks.io/hackathon/2418 and capture the submission receipt
+- [x] Submitted on DoraHacks: https://dorahacks.io/build/55192 — status "Under Review" (verified 2026-12-18). Build name + description + tags + video + GitHub repo all present.
 
 ## Account status
 
